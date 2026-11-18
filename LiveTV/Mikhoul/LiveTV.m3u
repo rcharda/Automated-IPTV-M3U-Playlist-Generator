@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>GEIL.TO</title>
-<link rel="stylesheet" href="/vuma/410c4808426b2f4c/style.css">
+<link rel="stylesheet" href="/vuma/a8a0d989fc3d4e3e/style.css">
 <link rel="icon" href="https://img.icons8.com/color/452/fire-element.png">
 <meta name="theme-color" content="#1A1F26">
 <meta name="mhub" content="app dpad">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <script type="module">
-  import { mount } from "/vuma/410c4808426b2f4c/app.js";
+  import { mount } from "/vuma/a8a0d989fc3d4e3e/app.js";
   mount({
     addons: [new URL("/", location.href).href],
     addonManager: "hidden",
