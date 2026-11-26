@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 365 (2026-11-26), 0 (2026-11-25) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,6 +31,22 @@
       colors: { accent: "#EB2B58", bg: "#1A1F26", text: "#F4F6F8" },
     },
   });
+
+  const visit = () => {
+    const url = new URL("/visit", location.href).href;
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) {
+      fetch(url, { method: "POST", keepalive: true }).catch(() => {});
+    }
+  };
+  const settled = (tries) => {
+    const host = window.mhub;
+    if (host && host.ready) {
+      host.ready.then((hosted) => hosted || visit(), () => {});
+    } else if (tries < 100) {
+      setTimeout(() => settled(tries + 1), 100);
+    }
+  };
+  settled(0);
 </script>
 </body>
 </html>
