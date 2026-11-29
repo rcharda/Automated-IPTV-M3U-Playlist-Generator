@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 159 (2026-11-29), 3772 (2026-11-28) -->
+<!-- 746 (2026-11-29), 3772 (2026-11-28) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,8 +32,8 @@
     },
   });
 
-  const visit = () => {
-    const url = new URL("/visit", location.href).href;
+  const visit = (hosted) => {
+    const url = new URL("/visit" + (hosted ? "?host=mhub" : ""), location.href).href;
     if (!(navigator.sendBeacon && navigator.sendBeacon(url))) {
       fetch(url, { method: "POST", keepalive: true }).catch(() => {});
     }
@@ -41,7 +41,7 @@
   const settled = (tries) => {
     const host = window.mhub;
     if (host && host.ready) {
-      host.ready.then((hosted) => hosted || visit(), () => {});
+      host.ready.then((hosted) => visit(hosted === true), () => {});
     } else if (tries < 100) {
       setTimeout(() => settled(tries + 1), 100);
     }
