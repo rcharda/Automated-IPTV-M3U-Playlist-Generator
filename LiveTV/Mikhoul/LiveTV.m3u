@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- 4514 (2026-12-09), 4767 (2026-12-08) -->
+<!-- 853 (2026-12-10), 4720 (2026-12-09) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>GEIL.TO</title>
-<link rel="stylesheet" href="/vuma/28d2c32b15741389/style.css">
+<link rel="stylesheet" href="/vuma/922b1053042813fe/style.css">
 <link rel="icon" href="/icon.png">
 <meta name="theme-color" content="#1A1F26">
 <meta name="mhub" content="app dpad">
@@ -19,7 +19,7 @@
   </div>
 </div>
 <script type="module">
-  import { mount } from "/vuma/28d2c32b15741389/app.js";
+  import { mount } from "/vuma/922b1053042813fe/app.js";
   mount({
     addons: [new URL("/", location.href).href],
     addonManager: "hidden",
